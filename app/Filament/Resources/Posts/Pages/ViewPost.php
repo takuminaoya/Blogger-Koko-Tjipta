@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Posts\Pages;
 
-use App\Filament\Resources\Posts\PostResource;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Resources\Pages\ViewRecord;
+use App\Filament\Resources\Posts\PostResource;
 
 class ViewPost extends ViewRecord
 {
@@ -13,7 +14,8 @@ class ViewPost extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            EditAction::make(),
+            EditAction::make()
+                ->icon(Heroicon::Pencil),
         ];
     }
 }

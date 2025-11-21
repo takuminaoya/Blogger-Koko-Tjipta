@@ -15,7 +15,13 @@ class Post extends Model
         'content' => 'array'
     ];
 
-    public function comments() : HasMany {
-        return $this->hasMany(PostComment::class,'post_id', 'id');
+    public function comments(): HasMany
+    {
+        return $this->hasMany(PostComment::class, 'post_id', 'id');
+    }
+
+    public function galeries(): HasMany
+    {
+        return $this->hasMany(PostGalery::class, 'post_id', 'id');
     }
 }

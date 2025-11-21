@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('post_id');
 
-            $table->datetime('post_date');
+            $table->datetime('post_date')->nullable();
             $table->string('title');
             $table->longText('content');
             $table->string('tipe')->default('DRAFT');

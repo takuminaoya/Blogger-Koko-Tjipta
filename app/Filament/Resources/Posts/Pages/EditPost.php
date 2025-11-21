@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Posts\Pages;
 
-use App\Filament\Resources\Posts\PostResource;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
+use Filament\Actions\DeleteAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Resources\Pages\EditRecord;
+use App\Filament\Resources\Posts\PostResource;
 
 class EditPost extends EditRecord
 {
@@ -14,8 +15,10 @@ class EditPost extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            ViewAction::make(),
-            DeleteAction::make(),
+            ViewAction::make()
+                ->icon(Heroicon::Eye),
+            DeleteAction::make()
+                ->icon(Heroicon::XMark),
         ];
     }
 }

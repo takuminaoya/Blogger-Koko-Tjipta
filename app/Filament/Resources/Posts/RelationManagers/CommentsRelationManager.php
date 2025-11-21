@@ -20,10 +20,12 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
+use BackedEnum;
 
 class CommentsRelationManager extends RelationManager
 {
     protected static string $relationship = 'comments';
+    protected static string|BackedEnum|null $icon = Heroicon::ChatBubbleLeft;
 
     public function form(Schema $schema): Schema
     {
@@ -67,14 +69,14 @@ class CommentsRelationManager extends RelationManager
                         Textarea::make('konten')
                             ->columnSpanFull()
                             ->required()
-                    ]),
-                AssociateAction::make(),
+                    ])
+                    ->icon(Heroicon::Plus),
             ])
-            ->recordActions([
-            ])
+            ->recordActions([])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->icon(Heroicon::Trash),
                 ]),
             ]);
     }

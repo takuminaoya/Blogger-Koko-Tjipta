@@ -24,7 +24,7 @@ class PostsTable
                     ->searchable(),
                 TextColumn::make('content')
                     ->searchable()
-                    ->limit(100),
+                    ->limit(50),
                 ImageColumn::make('thumbnail')
                     ->disk('public')
                     ->visibility('public'),
